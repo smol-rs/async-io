@@ -37,6 +37,7 @@ slab = "0.4.2"
 tracing = { version = "0.1.37", default-features = false, optional = true }
 
 [target.'cfg(windows)'.dependencies]
+# When opening a PR updating this, please read the note in https://github.com/smol-rs/smol/issues/391.
 windows-sys = { version = "0.61", features = ["Win32_Foundation"] }
 
 [build-dependencies]
