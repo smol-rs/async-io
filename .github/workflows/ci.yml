@@ -58,7 +58,7 @@ jobs:
         with:
           tool: cargo-hack,cargo-minimal-versions
       - run: cargo build --all --all-features --all-targets
-      - run: cargo hack build --feature-powerset --no-dev-deps
+      - run: cargo hack build --feature-powerset --no-dev-deps --optional-deps
       - run: cargo minimal-versions build --all --all-features
       - run: cargo test
 
