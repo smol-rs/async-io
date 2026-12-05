@@ -358,6 +358,7 @@ fn shutdown() -> io::Result<()> {
 
 // prevent source from unregistering by trying to register it twice
 #[test]
+#[cfg_attr(target_os = "illumos", ignore)] // https://github.com/smol-rs/async-io/issues/263
 fn duplicate_socket_insert() -> io::Result<()> {
     future::block_on(async {
         let listener = Async::<TcpListener>::bind(([127, 0, 0, 1], 0))?;
