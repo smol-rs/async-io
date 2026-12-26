@@ -156,6 +156,10 @@ fn udp_send_recv() -> io::Result<()> {
 
 #[cfg(unix)]
 #[test]
+#[cfg_attr(
+    target_os = "fuchsia",
+    ignore = "Fuchsia does not support binding Unix sockets to paths"
+)]
 fn udp_connect() -> io::Result<()> {
     future::block_on(async {
         let dir = tempdir()?;
@@ -180,6 +184,10 @@ fn udp_connect() -> io::Result<()> {
 // This test is broken for now on OpenBSD: https://github.com/rust-lang/rust/issues/116523
 #[cfg(all(unix, not(target_os = "openbsd")))]
 #[test]
+#[cfg_attr(
+    target_os = "fuchsia",
+    ignore = "Fuchsia does not support binding Unix sockets to paths"
+)]
 fn uds_connect() -> io::Result<()> {
     future::block_on(async {
         let dir = tempdir()?;
@@ -228,6 +236,10 @@ fn uds_send_recv() -> io::Result<()> {
 
 #[cfg(unix)]
 #[test]
+#[cfg_attr(
+    target_os = "fuchsia",
+    ignore = "Fuchsia does not support binding Unix sockets to paths"
+)]
 fn uds_send_to_recv_from() -> io::Result<()> {
     future::block_on(async {
         let dir = tempdir()?;
@@ -246,6 +258,10 @@ fn uds_send_to_recv_from() -> io::Result<()> {
 
 #[cfg(unix)]
 #[test]
+#[cfg_attr(
+    target_os = "fuchsia",
+    ignore = "poll does not wake a blocked writer when its Unix socket peer closes"
+)]
 fn uds_reader_hangup() -> io::Result<()> {
     future::block_on(async {
         let (socket1, mut socket2) = Async::<UnixStream>::pair()?;

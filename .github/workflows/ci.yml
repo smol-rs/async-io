@@ -116,6 +116,10 @@ jobs:
       - run: cargo build --all --all-features --all-targets ${BUILD_STD:-}
       - run: cargo hack build --feature-powerset --no-dev-deps --optional-deps ${BUILD_STD:-}
       - run: cargo minimal-versions build --all --all-features ${BUILD_STD:-}
+      # TODO: Remove the patch once the Fuchsia notification fix is released.
+      - name: Test with the polling fix on Fuchsia
+        if: endsWith(matrix.target, '-fuchsia')
+        run: echo 'polling = { git = "https://github.com/smol-rs/polling", branch = "taiki-e/cross" }' >> Cargo.toml
       - run: cargo test ${BUILD_STD:-}
 
   cross:

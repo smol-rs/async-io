@@ -34,7 +34,9 @@ use std::os::unix::io::BorrowedFd;
 ///
 /// use async_io::os::unix::reactor_fd;
 ///
-/// my_runtime::register(reactor_fd().unwrap());
+/// if let Some(fd) = reactor_fd() {
+///     my_runtime::register(fd);
+/// }
 /// # mod my_runtime {
 /// #     use std::os::unix::io::BorrowedFd;
 /// #     pub fn register(_: BorrowedFd<'_>) {}
