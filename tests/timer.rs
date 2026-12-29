@@ -97,3 +97,13 @@ fn set() {
         assert!(start.elapsed() < Duration::from_secs(10));
     });
 }
+
+#[test]
+fn set_at_on_interval_timer_fires_once() {
+    future::block_on(async {
+        let mut timer = Timer::interval(Duration::from_millis(50));
+        timer.set_at(Instant::now());
+        timer.next().await;
+        assert!(!timer.will_fire());
+    });
+}

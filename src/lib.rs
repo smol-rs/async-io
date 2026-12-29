@@ -372,6 +372,7 @@ impl Timer {
 
         // Update the timeout.
         self.when = Some(instant);
+        self.period = Duration::MAX;
 
         if let Some((id, waker)) = self.id_and_waker.as_mut() {
             // Re-register the timer with the new timeout.
